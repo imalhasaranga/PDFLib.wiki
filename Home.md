@@ -1,33 +1,30 @@
-# These are the Apache Pdf box features 
+# Introduction
 
-### Extract Text
-Extract Unicode text from PDF files.
+**PDFLib** is a modern, driver-based PHP library for manipulating PDF files. It provides a unified, fluent API to handle complex PDF operations by leveraging powerful underlying tools like Ghostscript, Google Chrome, OpenSSL, and PDFtk.
 
-### Split & Merge
-Split a single PDF into many files or merge multiple PDF files.
+## Why PDFLib?
 
-### Fill Forms
-Extract data from PDF forms or fill a PDF form.
+The PHP ecosystem for PDF manipulation is fragmented:
+- **Generation**: `dompdf` or `wkhtmltopdf` (legacy).
+- **Manipulation**: `fpdip` or `tcpdf` (complex, legacy codebases).
+- **Previews**: `spatie/pdf-to-image` (limited scope).
 
-### # Preflight
-Validate PDF files against the PDF/A-1b standard.
+**PDFLib v3** aims to solve this by being the **"One API to rule them all"**.
+It decouples the *Interface* (Fluent API) from the *Implementation* (Drivers), allowing you to swap backends without changing your code structure.
 
-### Print
-Print a PDF file using the standard Java printing API.
+## Core Features
 
-### Save as Image
-Save PDFs as image files, such as PNG or JPEG.
+*   **HTML to PDF**: High-fidelity rendering using Chrome/Chromium.
+*   **Manipulation**: Merge, Split, Rotate, Watermark, Compress, Encrypt (via Ghostscript).
+*   **Digital Signatures**: Sign PDFs securely with X.509 certs (via OpenSSL/TCPDF).
+*   **Interactive Forms**: Fill and Flatten AcroForms (via PDFtk).
+*   **Modern DX**: PHP 8.1+, Strict Types, Facade-based or Dependency Injection usage.
 
-### Create PDFs
-Create a PDF from scratch, with embedded fonts and images.
+[Get Started with Installation →](installation.md)
 
-### Signing
-Digitally sign PDF files.
+## Driver Documentation
 
-Hypothetically PDFLib should reach to a level where it can most of the features that Apache PDF box or IText performs, so I can say this is the road map for this library so anyone who is eagerly waiting to contribute to the project  you can select one from the above list which we have not implemented yet can start working.
-
-I'm sure this is not an easy task because of the language limitations but lets try our best to get this library to the php community. 
-
-right now we are using Ghostscript as a dependency for this project but I would be really happy if we can do this via pure php and if not we should write our own binary which can be used from our php classes to manipulate pdf files so the user of this library does not need to worry about installing any third party libs 
-
-surely this is not easy but i'm sure there a people out there who is ready for an exciting journey 
+*   **[Ghostscript Driver](drivers/ghostscript.md)** - Logic for Conversion, Merge, Split, etc.
+*   **[Chrome Headless Driver](drivers/chrome.md)** - HTML to PDF Conversion.
+*   **[OpenSSL Driver](drivers/openssl.md)** - Digital Signatures.
+*   **[PDFtk Driver](drivers/pdftk.md)** - Form Filling and Flattening.
